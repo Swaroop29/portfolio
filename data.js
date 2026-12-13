@@ -32,9 +32,27 @@ const projects = [
     problem: "A CV is a flat list. I wanted a recruiter, a manager and an engineer to each find what they need in under a minute, and I wanted proof the site keeps working.", built: "A streaming-style portfolio with a profile picker, project pages, flip cards and an education timeline. Plain HTML, CSS and JavaScript on Cloudflare Pages, with automated tests and a CI pipeline on every change.",
     result: "Every change is tested on desktop, tablet and phone profiles before it deploys", stack: "HTML, CSS, JavaScript, Cloudflare Pages, GitHub Actions, Playwright, GoatCounter", role: "Designed and built it, working with Claude",
     blurb: "This site. A streaming-style portfolio with automated browser tests and CI.", tags: ["JavaScript","Playwright","GitHub Actions"], arch: ["GitHub","Tests (CI)","Cloudflare Pages","Live check"], diff: "A hand-edited change once broke the live site for about ten hours. Now every change is tested on real browsers and devices before it deploys, and a live-site check raises an alert if anything breaks.",
-    src: "https://github.com/Swaroop29/portfolio" }
+    src: "https://github.com/Swaroop29/portfolio" },
+  { t: "MindStash", sub: "Node.js &middot; Ollama &middot; SQLite", badge: "OPEN SOURCE", g: "linear-gradient(135deg,#0d4a5c 0%,#1fa5c9 55%,#8fe3f5 100%)",
+    problem: "Reading and notes are scattered across apps, and most AI tools send personal knowledge to someone else's server.", built: "A self-hosted microlearning platform with reading cards, notes, collections, a reading streak, document import and search. A local Ollama model gives cited answers, and personal data stays on your own devices.",
+    result: "Live static demo on GitHub Pages", stack: "Node.js, IndexedDB, SQLite, Ollama, service worker", role: "Built it",
+    blurb: "A private, self-hosted learning and knowledge app with local AI.", tags: ["Node.js","Ollama","SQLite"], arch: ["Reading and notes","Local server","Ollama","Cited answers"], diff: "",
+    live: "https://swaroop29.github.io/mindstash/", src: "https://github.com/Swaroop29/mindstash" },
+  { t: "Jarvis", sub: "Node.js &middot; Voice &middot; Android", badge: "OPEN SOURCE", g: "linear-gradient(135deg,#4a1a7a 0%,#9b5be5 55%,#d4b0ff 100%)",
+    problem: "Voice assistants lock you into one vendor and one language.", built: "A personal assistant whose hub runs on an old Android phone, with an animated face, an on-device wake word, spoken replies in English, Hindi and Hinglish, and a device admin panel. It switches between Claude and free fallback models.",
+    result: "Runs locally with an end-to-end smoke test and CI", stack: "Node.js, WebSocket, openWakeWord (ONNX), Claude, Gemini, Ollama", role: "Built it",
+    blurb: "A voice assistant that runs on a spare Android phone.", tags: ["Node.js","Voice","LLMs"], arch: ["Wake word","Gateway","Model","Spoken reply"], diff: "",
+    src: "https://github.com/Swaroop29/jarvis" },
+  { t: "Agent Office", sub: "Agents &middot; Notion &middot; Skills", badge: "OPEN SOURCE", g: "linear-gradient(135deg,#1a1a1d 0%,#2b6be5 55%,#6fb7ff 100%)",
+    problem: "Job hunting is repetitive work spread across many tabs.", built: "A virtual office of AI agents (manager, job hunters, appliers, referral agent). Each is a plain markdown instruction file, packaged as a skill, and they track tasks on a Notion board with a daily stand-up.",
+    result: "Installable as skills, with a workflow map", stack: "Markdown skills, Notion, Python", role: "Built it",
+    blurb: "A team of AI agents, written as markdown, that runs a job search.", tags: ["Agents","Notion","Skills"], arch: ["Manager","Agents","Notion board","Daily stand-up"], diff: "",
+    src: "https://github.com/Swaroop29/agent-office" }
 ];
 const repos = [
+  { n: "mindstash", d: "Self-hosted microlearning and knowledge platform with local AI.", l: "JavaScript", c: "#f1e05a", s: 0, u: "https://github.com/Swaroop29/mindstash" },
+  { n: "jarvis", d: "Voice assistant hub on an old Android phone. English, Hindi and Hinglish.", l: "JavaScript", c: "#f1e05a", s: 0, u: "https://github.com/Swaroop29/jarvis" },
+  { n: "agent-office", d: "A virtual office of AI agents, written as markdown skills.", l: "Python", c: "#3572A5", s: 0, u: "https://github.com/Swaroop29/agent-office" },
   { n: "company-brain", d: "Graph agent over a company knowledge graph. Shows the exact Cypher query behind every answer.", l: "Python", c: "#3572A5", s: 1, u: "https://github.com/Swaroop29/company-brain" },
   { n: "hackerrank-orchestrate-may26", d: "RAG triage agent for the HackerRank Orchestrate hackathon. Ranked 99th of 12,885.", l: "Python", c: "#3572A5", s: 0, u: "https://github.com/Swaroop29/hackerrank-orchestrate-may26" },
   { n: "HydrogenHub", d: "Geospatial cost model and interactive map for green hydrogen supply in the UK.", l: "Python", c: "#3572A5", s: 0, u: "https://github.com/Swaroop29/HydrogenHub" },
