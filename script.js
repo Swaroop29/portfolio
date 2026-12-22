@@ -4,7 +4,7 @@ projects.forEach((p, i) => {
   b.className = 'card'; b.setAttribute('aria-label', 'Open ' + p.t);
   b.innerHTML = '<div class="art" style="background:' + p.g + '"></div><div class="no">0' + (i + 1) + '</div>' +
     (p.badge ? '<div class="badge">' + p.badge + '</div>' : '') +
-    '<div class="label"><b>' + p.t + '</b><span>' + p.sub + '</span></div>' +
+    '<div class="label"><b>' + p.t + '</b><span>' + (p.when ? p.when + ' &middot; ' : '') + p.sub + '</span></div>' +
     '<div class="hov"><p>' + p.blurb + '</p><div class="tg">' + p.tags.map(t => '<i>' + t + '</i>').join('') + '</div></div>';
   b.addEventListener('click', () => openModal(i));
   tp.appendChild(b);
@@ -127,6 +127,7 @@ function openModal(i) {
   document.getElementById('m-result').textContent = p.result;
   document.getElementById('m-stack').textContent = p.stack;
   document.getElementById('m-role').textContent = p.role;
+  const wh = document.getElementById('m-when'); wh.textContent = p.when || ''; wh.style.display = wh.previousElementSibling.style.display = p.when ? '' : 'none';
   document.getElementById('m-diff').textContent = p.diff;
   const df = document.getElementById('m-diff'); df.style.display = p.diff ? '' : 'none'; if (df.previousElementSibling) df.previousElementSibling.style.display = p.diff ? '' : 'none';
   document.getElementById('m-arch').innerHTML = p.arch.map(a => '<span>' + a + '</span>').join('<em>&rarr;</em>');

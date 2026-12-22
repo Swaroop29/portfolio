@@ -13,7 +13,7 @@ const esc = s => String(s || '').replace(/&(?!(middot|rarr|amp|#9733);)/g, '&amp
 function projectHtml(p) {
   const links = [p.live && ['Live demo', p.live], p.src && ['Source code', p.src], p.blog && ['Write-up', p.blog]].filter(Boolean)
     .map(([n, u]) => '<a href="' + u + '">' + n + '</a>').join(' &middot; ');
-  return '<article><h4>' + esc(p.t) + '</h4><p><em>' + esc(p.sub) + ' &middot; ' + esc(p.badge) + '</em></p>' +
+  return '<article><h4>' + esc(p.t) + '</h4><p><em>' + esc(p.sub) + ' &middot; ' + esc(p.badge) + (p.when ? ' &middot; ' + p.when : '') + '</em></p>' +
     (p.problem ? '<p><b>Problem:</b> ' + esc(p.problem) + '</p>' : '') +
     '<p><b>What I built:</b> ' + esc(p.built) + '</p>' +
     '<p><b>Result:</b> ' + esc(p.result) + '</p><p><b>Built with:</b> ' + esc(p.stack) + '</p><p><b>My role:</b> ' + esc(p.role) + '</p>' +
@@ -50,7 +50,7 @@ const md = '# Swaroop Patil\n\n> Software engineer (backend, distributed systems
   '## About\n' + txt('#about .about > div:first-child') + '\n\n' +
   '## Experience\n' + [...doc.querySelectorAll('#episodes .ep-head, #episodes .ep')].map(e => (e.classList.contains('ep-head') ? '\n### ' : '- ') + flat(e)).join('\n') + '\n\n' +
   '## Education\n' + [...doc.querySelectorAll('#edu .stop')].map(e => '- ' + flat(e)).join('\n') + '\n\n' +
-  '## Projects\n' + projects.map(p => '### ' + dec(p.t) + '\n' + dec(p.sub) + ' | ' + dec(p.badge) + '\n' +
+  '## Projects\n' + projects.map(p => '### ' + dec(p.t) + '\n' + dec(p.sub) + ' | ' + dec(p.badge) + (p.when ? ' | ' + p.when : '') + '\n' +
     (p.problem ? 'Problem: ' + dec(p.problem) + '\n' : '') + 'What I built: ' + dec(p.built) + '\nResult: ' + dec(p.result) + '\nBuilt with: ' + dec(p.stack) + '\nMy role: ' + dec(p.role) + '\n' +
     (p.arch && p.arch.length ? 'Architecture: ' + p.arch.map(dec).join(' -> ') + '\n' : '') + (p.diff ? 'What I would do differently: ' + dec(p.diff) + '\n' : '') +
     [p.live && 'Live demo: ' + p.live, p.src && 'Source: ' + p.src, p.blog && 'Write-up: ' + p.blog].filter(Boolean).join('\n')).join('\n\n') + '\n\n' +
